@@ -436,51 +436,26 @@
         </p>
       </div>
 
-      <!-- Search & Semester Filter Bar (Visual Lab) -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div class="relative flex-1 max-w-md">
-          <svg class="w-4 h-4 text-stoneMuted absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input id="simSearch" type="text" placeholder="Search simulations by subject, topic, or code..." class="w-full pl-10 pr-9 py-2 rounded-xl bg-white border border-warmBorder text-sm focus:outline-none focus:ring-2 focus:ring-amberMid/40 focus:border-amberMid transition-all shadow-sm" />
-          <button id="clearSimSearch" type="button" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-stoneMuted hover:text-charcoal hover:bg-cream">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          </button>
-        </div>
-        <div class="inline-flex items-center p-1 rounded-xl bg-white border border-warmBorder shadow-sm self-start">
-          <button data-sim-sem="all" class="sim-sem-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-amberSoft text-amberDeep">All</button>
-          <button data-sim-sem="sem1" class="sim-sem-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-stoneMuted hover:text-charcoal">Semester I</button>
-          <button data-sim-sem="sem2" class="sim-sem-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-stoneMuted hover:text-charcoal">Semester II</button>
-        </div>
-      </div>
-
       <!-- Lab Tabs (All 12 Subjects) -->
-      <div id="simTabsContainer" class="flex flex-wrap gap-2 mb-6">
-        <button data-sim="algo" data-sem="sem1" data-keywords="c programming problem solving bubble sort selection sort binary search array bcb1t03" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-amberSoft text-amberDeep border border-amberLight transition-all">Search & Sort (C)</button>
-        <button data-sim="logic" data-sem="sem1" data-keywords="bee electronics digital logic gates and or not xor nand truth table bcb1t04" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Logic Gates (BEE)</button>
-        <button data-sim="chem" data-sem="sem1" data-keywords="chemistry battery beer lambert law absorbance transmittance spectroscopy bcb1t01" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Battery & Beer-Lambert (Chem)</button>
-        <button data-sim="web" data-sem="sem1" data-keywords="web design html css flexbox box model layout justify align bvs1p01" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Flexbox & Box Model (Web)</button>
-        <button data-sim="comm" data-sem="sem1" data-keywords="communication skills lsrw cycle sender encoding channel noise receiver feedback bae1t01" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Comm Cycle (Comm Skills)</button>
-        <button data-sim="matrix" data-sem="sem1" data-keywords="applied algebra linear matrix transformation eigenvalue determinant trace bcb1t02" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Matrix & Eigen (Algebra)</button>
-        <button data-sim="fiber" data-sem="sem2" data-keywords="physics optical fiber total internal reflection tir numerical aperture critical angle bcb2t06" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Optical Fiber & Well (Physics)</button>
-        <button data-sim="fuzzy" data-sem="sem2" data-keywords="mfcs mathematical foundation fuzzy sets membership function bcb2t05" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Fuzzy Sets (MFCS)</button>
-        <button data-sim="python" data-sem="sem2" data-keywords="python programming list slicing start stop step bcb2t07" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">List Slicing (Python)</button>
-        <button data-sim="cpu" data-sem="sem2" data-keywords="cao computer architecture organization cpu instruction cycle fetch decode execute cache bcb2t08" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">CPU Cycle & Cache (CAO)</button>
-        <button data-sim="linux" data-sem="sem2" data-keywords="linux shell programming terminal commands sec bse2p01" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Linux Terminal (SEC)</button>
-        <button data-sim="iks" data-sem="sem2" data-keywords="iks indian knowledge system ancient math aryabhata brahmagupta pingala bhaskara bik2t01" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Ancient Math (IKS)</button>
-        <button data-sim="recursion" data-sem="sem1 sem2" data-keywords="recursion call stack factorial power c python bcb1t03 bcb2t07" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Recursion Call Stack (C/Py)</button>
-        <button data-sim="pointers" data-sem="sem1" data-keywords="c pointers memory address arithmetic array dereference bcb1t03" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Pointers &amp; Memory (C)</button>
-      </div>
-
-      <div id="simEmptyState" class="hidden bg-white rounded-2xl border border-warmBorder p-10 text-center shadow-sm mb-6">
-        <p class="font-serif text-lg font-medium text-charcoal">No topics found</p>
-        <p class="text-xs text-stoneMuted mt-1">Try a different keyword or switch back to All semesters.</p>
-        <button id="resetSimFilterBtn" type="button" class="mt-4 px-3.5 py-1.5 rounded-xl text-xs font-medium bg-amberSoft text-amberDeep border border-amberLight hover:bg-amberLight transition">Clear search</button>
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button data-sim="algo" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-amberSoft text-amberDeep border border-amberLight transition-all">Search & Sort (C)</button>
+        <button data-sim="logic" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Logic Gates (BEE)</button>
+        <button data-sim="chem" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Battery & Beer-Lambert (Chem)</button>
+        <button data-sim="web" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Flexbox & Box Model (Web)</button>
+        <button data-sim="comm" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Comm Cycle (Comm Skills)</button>
+        <button data-sim="matrix" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Matrix & Eigen (Algebra)</button>
+        <button data-sim="fiber" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Optical Fiber & Well (Physics)</button>
+        <button data-sim="fuzzy" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Fuzzy Sets (MFCS)</button>
+        <button data-sim="python" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">List Slicing (Python)</button>
+        <button data-sim="cpu" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">CPU Cycle & Cache (CAO)</button>
+        <button data-sim="linux" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Linux Terminal (SEC)</button>
+        <button data-sim="iks" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Ancient Math (IKS)</button>
+        <button data-sim="recursion" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Recursion Call Stack (C/Py)</button>
+        <button data-sim="pointers" class="sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all">Pointers &amp; Memory (C)</button>
       </div>
 
       <!-- Sim Container -->
-      <div id="simContainer" class="bg-white rounded-2xl border border-warmBorder p-5 sm:p-6 shadow-sm">
+      <div class="bg-white rounded-2xl border border-warmBorder p-5 sm:p-6 shadow-sm">
         <!-- SIM 1: Search & Sort Visualizer -->
         <div id="sim-algo" class="sim-panel">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
@@ -882,25 +857,6 @@
             Import JSON
             <input id="importNotesInput" type="file" accept="application/json" class="hidden" />
           </label>
-        </div>
-      </div>
-
-      <!-- Search & Semester Filter Bar (Notes Workspace) -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-        <div class="relative flex-1 max-w-md">
-          <svg class="w-4 h-4 text-stoneMuted absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input id="notesSearch" type="text" placeholder="Search notes by subject, unit, content, or tag..." class="w-full pl-10 pr-9 py-2 rounded-xl bg-white border border-warmBorder text-sm focus:outline-none focus:ring-2 focus:ring-amberMid/40 focus:border-amberMid transition-all shadow-sm" />
-          <button id="clearNotesSearch" type="button" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-stoneMuted hover:text-charcoal hover:bg-cream">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          </button>
-        </div>
-        <div class="inline-flex items-center p-1 rounded-xl bg-white border border-warmBorder shadow-sm self-start">
-          <button data-notes-sem="all" class="notes-sem-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-amberSoft text-amberDeep">All</button>
-          <button data-notes-sem="sem1" class="notes-sem-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-stoneMuted hover:text-charcoal">Semester I</button>
-          <button data-notes-sem="sem2" class="notes-sem-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-stoneMuted hover:text-charcoal">Semester II</button>
         </div>
       </div>
 
@@ -1756,7 +1712,7 @@
       const list = [];
       ["sem1", "sem2"].forEach(semKey => {
         SYLLABUS[semKey].courses.forEach(c => {
-          c.units.forEach(u => list.push({ ...u, courseCode: c.code, courseName: c.name, sem: SYLLABUS[semKey].label, semKey }));
+          c.units.forEach(u => list.push({ ...u, courseCode: c.code, courseName: c.name, sem: SYLLABUS[semKey].label }));
         });
       });
       return list;
@@ -2036,27 +1992,6 @@
       const container = document.getElementById("syllabusContainer");
       let html = "";
       if (currentSem === "compare") {
-        const sem1Cards = SYLLABUS.sem1.courses.map(renderCourseCard).filter(Boolean).join("");
-        const sem2Cards = SYLLABUS.sem2.courses.map(renderCourseCard).filter(Boolean).join("");
-        if (!sem1Cards && !sem2Cards) {
-          html = `<div class="bg-white rounded-2xl border border-warmBorder p-12 text-center text-stoneMuted"><p class="font-serif text-lg font-medium text-charcoal">No topics found</p><p class="text-xs mt-1">Try another keyword or category filter.</p></div>`;
-        } else {
-          html = `
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div>
-                <h2 class="font-serif text-2xl font-semibold mb-4 flex items-center justify-between">
-                  <span>Semester I</span>
-                  <span class="text-xs font-mono font-normal px-2.5 py-1 rounded-full bg-amberSoft text-amberDeep">20 Credits</span>
-                </h2>
-                <div class="space-y-4">${sem1Cards || '<div class="bg-white rounded-2xl border border-warmBorder p-8 text-center text-xs text-stoneMuted">No topics found in Semester I.</div>'}</div>
-              </div>
-              <div>
-                <h2 class="font-serif text-2xl font-semibold mb-4 flex items-center justify-between">
-                  <span>Semester II</span>
-                  <span class="text-xs font-mono font-normal px-2.5 py-1 rounded-full bg-amberSoft text-amberDeep">20 Credits</span>
-                </h2>
-                <div class="space-y-4">${sem2Cards || '<div class="bg-white rounded-2xl border border-warmBorder p-8 text-center text-xs text-stoneMuted">No topics found in Semester II.</div>'}</div>
-              </div>
         html = `
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div>
@@ -2073,12 +2008,9 @@
               </h2>
               <div class="space-y-4">${renderCourses(SYLLABUS.sem2)}</div>
             </div>
-          `;
-        }
+          </div>
+        `;
       } else {
-        const sem = SYLLABUS[currentSem];
-        const cards = sem.courses.map(renderCourseCard).filter(Boolean).join("");
-        html = cards || `<div class="bg-white rounded-2xl border border-warmBorder p-12 text-center text-stoneMuted"><p class="font-serif text-lg font-medium text-charcoal">No topics found</p><p class="text-xs mt-1">Try another keyword or category filter.</p></div>`;
         html = renderCourses(SYLLABUS[currentSem]);
       }
       container.innerHTML = html;
@@ -2411,90 +2343,15 @@
       box.scrollTop = box.scrollHeight;
     });
 
-    let notesSearchQuery = "";
-    let notesSemFilter = "all";
-
-    window.resetNotesFilters = function() {
-      notesSearchQuery = "";
-      notesSemFilter = "all";
-      const input = document.getElementById("notesSearch");
-      if (input) input.value = "";
-      const clearBtn = document.getElementById("clearNotesSearch");
-      if (clearBtn) clearBtn.classList.add("hidden");
-      document.querySelectorAll(".notes-sem-btn").forEach(b => {
-        const isAll = b.dataset.notesSem === "all";
-        b.classList.toggle("bg-amberSoft", isAll);
-        b.classList.toggle("text-amberDeep", isAll);
-        b.classList.toggle("text-stoneMuted", !isAll);
-      });
-      renderAllNotes();
-    };
-
-    document.getElementById("notesSearch").addEventListener("input", (e) => {
-      notesSearchQuery = e.target.value.trim();
-      document.getElementById("clearNotesSearch").classList.toggle("hidden", !notesSearchQuery);
-      renderAllNotes();
-    });
-
-    document.getElementById("clearNotesSearch").addEventListener("click", () => {
-      notesSearchQuery = "";
-      document.getElementById("notesSearch").value = "";
-      document.getElementById("clearNotesSearch").classList.add("hidden");
-      renderAllNotes();
-    });
-
-    document.querySelectorAll(".notes-sem-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        notesSemFilter = btn.dataset.notesSem;
-        document.querySelectorAll(".notes-sem-btn").forEach(b => {
-          b.classList.remove("bg-amberSoft", "text-amberDeep");
-          b.classList.add("text-stoneMuted");
-        });
-        btn.classList.add("bg-amberSoft", "text-amberDeep");
-        btn.classList.remove("text-stoneMuted");
-        renderAllNotes();
-      });
-    });
-
     function renderAllNotes() {
       const container = document.getElementById("allNotesContainer");
       const unitMap = Object.fromEntries(getAllUnits().map(u => [u.id, u]));
       const keys = Object.keys(notesState);
-      if (!keys.length && !notesSearchQuery && notesSemFilter === "all") {
+      if (!keys.length) {
         container.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-warmBorder p-12 text-center text-stoneMuted">No notes yet. Open any unit in the Syllabus view and click <strong>+ Add Note</strong>.</div>`;
         return;
       }
-
-      const q = notesSearchQuery.toLowerCase();
-      const filteredKeys = keys.filter(id => {
-        const u = unitMap[id] || { title: id, courseCode: "UNIT", courseName: "", topics: "", sem: "", semKey: "" };
-        const n = notesState[id];
-        if (notesSemFilter !== "all" && u.semKey !== notesSemFilter) return false;
-        if (!q) return true;
-        const haystack = [
-          u.title,
-          u.courseName,
-          u.courseCode,
-          u.topics,
-          u.sem,
-          n.content,
-          (n.tags || []).join(" ")
-        ].join(" ").toLowerCase();
-        return haystack.includes(q);
-      });
-
-      if (!filteredKeys.length) {
-        container.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl border border-warmBorder p-12 text-center">
-            <p class="font-serif text-lg font-medium text-charcoal">No topics found</p>
-            <p class="text-xs text-stoneMuted mt-1">No saved notes match your current search or semester filter.</p>
-            <button type="button" onclick="resetNotesFilters()" class="mt-4 px-3.5 py-1.5 rounded-xl text-xs font-medium bg-amberSoft text-amberDeep border border-amberLight hover:bg-amberLight transition">Clear filters</button>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filteredKeys.map(id => {
+      container.innerHTML = keys.map(id => {
         const u = unitMap[id] || { title: id, courseCode: "UNIT", sem: "" };
         const n = notesState[id];
         return `
@@ -2604,9 +2461,6 @@
 
     // ======================= VISUAL ANIMATIONS LAB =======================
     let activeSim = "algo";
-    let simSearchQuery = "";
-    let simSemFilter = "all";
-
     function fitCanvas(canvas, logicalW, logicalH) {
       const cssW = canvas.clientWidth || logicalW;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2643,60 +2497,13 @@
       activeSim = simId;
       document.querySelectorAll(".sim-tab").forEach(b => {
         const isActive = b.dataset.sim === simId;
-        b.classList.toggle("bg-amberSoft", isActive);
-        b.classList.toggle("text-amberDeep", isActive);
-        b.classList.toggle("border-amberLight", isActive);
-        b.classList.toggle("bg-white", !isActive);
-        b.classList.toggle("text-stoneMuted", !isActive);
-        b.classList.toggle("border-warmBorder", !isActive);
-        b.classList.toggle("hover:border-amberMid", !isActive);
+        b.className = isActive
+          ? "sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-amberSoft text-amberDeep border border-amberLight transition-all"
+          : "sim-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-stoneMuted border border-warmBorder hover:border-amberMid transition-all";
       });
       document.querySelectorAll(".sim-panel").forEach(p => p.classList.add("hidden"));
       document.getElementById(`sim-${activeSim}`).classList.remove("hidden");
       initActiveSim();
-    }
-
-    function filterSimulations() {
-      const q = simSearchQuery.toLowerCase();
-      const visibleTabs = [];
-      document.querySelectorAll(".sim-tab").forEach(btn => {
-        const sems = (btn.dataset.sem || "").split(/\s+/);
-        const semMatch = simSemFilter === "all" || sems.includes(simSemFilter);
-        const text = (btn.textContent + " " + (btn.dataset.keywords || "")).toLowerCase();
-        const queryMatch = !q || text.includes(q);
-        const visible = semMatch && queryMatch;
-        btn.classList.toggle("hidden", !visible);
-        if (visible) visibleTabs.push(btn);
-      });
-
-      document.getElementById("clearSimSearch").classList.toggle("hidden", !simSearchQuery);
-      const emptyEl = document.getElementById("simEmptyState");
-      const simContainer = document.getElementById("simContainer");
-
-      if (!visibleTabs.length) {
-        emptyEl.classList.remove("hidden");
-        simContainer.classList.add("hidden");
-      } else {
-        emptyEl.classList.add("hidden");
-        simContainer.classList.remove("hidden");
-        const activeTab = document.querySelector(`.sim-tab[data-sim="${activeSim}"]`);
-        if (activeTab && activeTab.classList.contains("hidden")) {
-          selectSimTab(visibleTabs[0].dataset.sim);
-        }
-      }
-    }
-
-    function resetSimFilters() {
-      simSearchQuery = "";
-      simSemFilter = "all";
-      document.getElementById("simSearch").value = "";
-      document.querySelectorAll(".sim-sem-btn").forEach(b => {
-        const isAll = b.dataset.simSem === "all";
-        b.classList.toggle("bg-amberSoft", isAll);
-        b.classList.toggle("text-amberDeep", isAll);
-        b.classList.toggle("text-stoneMuted", !isAll);
-      });
-      filterSimulations();
     }
 
     window.openSimulation = function(simId) {
@@ -2710,42 +2517,12 @@
       document.getElementById("view-graph").classList.add("hidden");
       document.getElementById("view-notes").classList.add("hidden");
       document.getElementById("view-animations").classList.remove("hidden");
-      const targetTab = document.querySelector(`.sim-tab[data-sim="${simId}"]`);
-      if (targetTab && targetTab.classList.contains("hidden")) {
-        resetSimFilters();
-      }
       selectSimTab(simId);
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     document.querySelectorAll(".sim-tab").forEach(btn => {
       btn.addEventListener("click", () => selectSimTab(btn.dataset.sim));
-    });
-
-    document.getElementById("simSearch").addEventListener("input", (e) => {
-      simSearchQuery = e.target.value.trim();
-      filterSimulations();
-    });
-
-    document.getElementById("clearSimSearch").addEventListener("click", () => {
-      simSearchQuery = "";
-      document.getElementById("simSearch").value = "";
-      filterSimulations();
-    });
-
-    document.getElementById("resetSimFilterBtn").addEventListener("click", resetSimFilters);
-
-    document.querySelectorAll(".sim-sem-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        simSemFilter = btn.dataset.simSem;
-        document.querySelectorAll(".sim-sem-btn").forEach(b => {
-          b.classList.remove("bg-amberSoft", "text-amberDeep");
-          b.classList.add("text-stoneMuted");
-        });
-        btn.classList.add("bg-amberSoft", "text-amberDeep");
-        btn.classList.remove("text-stoneMuted");
-        filterSimulations();
-      });
     });
 
     function initActiveSim() {
